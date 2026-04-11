@@ -1,0 +1,230 @@
+/* Pure CSS fallback for Login page */
+
+.login-page-container {
+    display: flex;
+    align-items: start;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffffff 0%, #ffffff 50%, rgba(37, 124, 222, 0.3) 100%);
+    padding: 16px;
+    font-family: sans-serif;
+}
+
+.dark .login-page-container {
+    background: linear-gradient(135deg, rgba(37, 124, 222, 0.2) 0%, rgba(37, 124, 222, 0.1) 50%, #171717 100%);
+}
+
+.login-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e5e7eb;
+    border-radius: 28px;
+    padding: 0;
+    width: 100%;
+    max-width: 1024px;
+    background-color: #ffffff;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+@media (min-width: 640px) {
+    .login-card {
+        flex-direction: row;
+        padding: 24px;
+    }
+}
+
+.dark .login-card {
+    background-color: rgba(23, 23, 23, 0.8);
+    border-color: #333333;
+    backdrop-filter: blur(12px);
+}
+
+.login-showcase {
+    display: flex;
+    width: 100%;
+    height: 320px;
+}
+
+@media (min-width: 640px) {
+    .login-showcase {
+        width: 50%;
+        height: 550px;
+    }
+}
+
+.login-form-wrapper {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (min-width: 1024px) {
+    .login-form-wrapper {
+        width: 50%;
+    }
+}
+
+.login-form-container {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+@media (min-width: 640px) {
+    .login-form-container {
+        padding: 10px;
+    }
+}
+
+.login-logo {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 16px;
+}
+
+/* @media (min-width: 640px) {
+    .login-logo {
+        width: 80px;
+        height: 80px;
+    }
+} */
+
+.login-title {
+    font-size: 15px;
+    text-align: center;
+    margin: 0 0 8px 0;
+}
+
+@media (min-width: 640px) {
+    .login-title {
+        font-size: 20px;
+    }
+}
+
+.login-subtitle {
+    text-align: center;
+    font-size: 12px;
+    color: #6b7280;
+    margin: 0 0 24px 0;
+}
+
+@media (min-width: 640px) {
+    .login-subtitle {
+        font-size: 14px;
+    }
+}
+
+.login-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Base Input Styles */
+.pure-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.dark .pure-input {
+    background-color: #222222;
+    border-color: #444444;
+    color: #ffffff;
+}
+
+.pure-button {
+    width: 100%;
+    padding: 10px 16px;
+    background-color: #257CDE;
+    color: white;
+    border: none;
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.pure-button:hover {
+    background-color: #1e63b3;
+}
+
+.pure-button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.login-checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.login-label {
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.input-with-icon {
+    position: relative;
+    width: 100%;
+}
+
+.input-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #6b7280;
+}
+
+.login-header-text {
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+/* Force Light Mode for Simple Version */
+.login-page-container.light {
+    background: linear-gradient(135deg, #ffffff 0%, #ffffff 50%, rgba(37, 124, 222, 0.3) 100%) !important;
+    color: #111827 !important;
+
+    min-height: 120vh;
+}
+
+.login-page-container.light .login-card {
+    background-color: #ffffff !important;
+    border-color: #e5e7eb !important;
+    color: #111827 !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+    backdrop-filter: none !important;
+}
+
+.login-page-container.light .pure-input {
+    background-color: #ffffff !important;
+    border-color: #e5e7eb !important;
+    color: #111827 !important;
+}
+
+.login-page-container.light .login-subtitle {
+    color: #6b7280 !important;
+}
+
+.login-page-container.light .login-title {
+    color: #111827 !important;
+}
+
+.login-page-container.light .login-label {
+    color: #374151 !important;
+}
