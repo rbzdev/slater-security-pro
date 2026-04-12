@@ -61,7 +61,7 @@ export function AssignDroneDialog({
         setCompanies(response.data);
       } catch (error) {
         console.error("Failed to fetch companies:", error);
-        toast.error("Impossible de charger la liste des entreprises");
+        toast.error("Impossible de charger la liste des sites");
       } finally {
         setLoadingCompanies(false);
       }
@@ -132,7 +132,7 @@ export function AssignDroneDialog({
             <DialogTitle>Assigner le drone</DialogTitle>
           </div>
           <DialogDescription>
-            Sélectionnez une entreprise (tenant) à laquelle assigner le drone{" "}
+            Sélectionnez un site auquel assigner le drone{" "}
             <span className="font-semibold text-primary">{drone?.name}</span>.
           </DialogDescription>
         </DialogHeader>
@@ -140,7 +140,7 @@ export function AssignDroneDialog({
         <div className="grid gap-4 py-4">
           <div className="grid grid-cols-4 items-center gap-4">
             <Label htmlFor="tenant" className="text-right">
-              Entreprise
+              Site
             </Label>
             <div className="col-span-3">
               <Select
@@ -153,7 +153,7 @@ export function AssignDroneDialog({
                     placeholder={
                       loadingCompanies
                         ? "Chargement..."
-                        : "Sélectionner une entreprise"
+                        : "Sélectionner un site"
                     }
                   />
                 </SelectTrigger>

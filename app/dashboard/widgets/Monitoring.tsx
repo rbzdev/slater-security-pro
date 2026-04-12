@@ -61,7 +61,9 @@ export default function Monitoring({ className }: MonitoringProps) {
           headers: { Authorization: `Bearer ${token}` },
         },
       );
-      const json = (await res.json().catch(() => ({}))) as SurveillancePayload & {
+      const json = (await res
+        .json()
+        .catch(() => ({}))) as SurveillancePayload & {
         detail?: string;
       };
       if (!res.ok) {
@@ -173,7 +175,12 @@ export default function Monitoring({ className }: MonitoringProps) {
             Aucune donnée pour cette période.
           </p>
         ) : (
-          <ApexChart options={options} series={series} type="area" height={350} />
+          <ApexChart
+            options={options}
+            series={series}
+            type="area"
+            height={350}
+          />
         )}
       </div>
     </div>

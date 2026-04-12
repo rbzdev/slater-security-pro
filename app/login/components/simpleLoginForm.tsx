@@ -8,7 +8,7 @@ import { toast } from "sonner";
 
 export default function SimpleLoginForm() {
   const [email, setEmail] = useState("admincentral@ss.com");
-  const [password, setPassword] = useState("je suis centraliser 01");
+  const [password, setPassword] = useState("je suis centrale moi");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 

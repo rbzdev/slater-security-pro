@@ -28,7 +28,7 @@ export default function QuickActions({ className }: QuickActionsProps) {
             <ProtectedContent permission="MANAGE_DRONES">
               <div
                 onClick={() => setDroneDialogOpen(true)}
-                className=" border p-1 rounded-lg hover:bg-primary-dark flex items-center gap-1 w-fit active:scale-[0.98] transition-all cursor-pointer hover:bg-primary/5"
+                className=" border p-1 rounded-lg hover:bg-primary-dark flex items-center gap-1 w-fit active:scale-[0.98] transition-all cursor-pointer hover:bg-primary/5 pr-4"
               >
                 <Icon
                   icon="ph:drone-light"
@@ -40,13 +40,13 @@ export default function QuickActions({ className }: QuickActionsProps) {
 
             <div
               onClick={() => setCompanyDialogOpen(true)}
-              className=" border p-1 rounded-lg hover:bg-primary-dark flex items-center gap-1 w-fit active:scale-[0.98] transition-all cursor-pointer hover:bg-primary/5"
+              className=" border p-1 rounded-lg hover:bg-primary-dark flex items-center gap-1 w-f active:scale-[0.98] transition-all cursor-pointer hover:bg-primary/5 pr-4"
             >
               <Icon
-                icon="mage:dashboard-plus"
+                icon="ix:zone"
                 className="inline-block text-4xl p-1 border rounded-sm text-green-600 bg-green-300/20 border-green-300/30  "
               />
-              <span className="text-sm">Ajouter une entreprise</span>
+              <span className="text-sm">Ajouter un site</span>
             </div>
           </div>
         </div>

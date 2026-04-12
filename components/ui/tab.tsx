@@ -1,16 +1,17 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { motion } from "framer-motion"
+import * as React from "react";
+import { motion } from "framer-motion";
 
-import { cn } from "@/lib/utils"
-import { Button } from "./button"
+import { cn } from "@/lib/utils";
+import { Button } from "./button";
 
 interface TabProps {
-  text: string
-  selected: boolean
-  setSelected: (text: string) => void
-  discount?: boolean
+  text: string;
+  selected: boolean;
+  setSelected: (text: string) => void;
+  discount?: boolean;
+  size?: "xs" | "sm" | "md" | "lg";
 }
 
 export function Tab({
@@ -18,15 +19,19 @@ export function Tab({
   selected,
   setSelected,
   discount = false,
+  size = "sm",
 }: TabProps) {
   return (
     <Button
       onClick={() => setSelected(text)}
       variant={"outline"}
+      size={"sm"}
       className={cn(
-        "relative w-fit px-4 py-2 text-sm font-semibold capitalize rounded-lg",
+        "relative w-fit px-4 py-1 text-sm font-semibold capitalize rounded-lg",
         "text-foreground transition-colors",
-        selected ? "cursor-default bg-primary! text-white!" : "hover:bg-accent/50" ,
+        selected
+          ? "cursor-default bg-primary! text-white!"
+          : "hover:bg-accent/50",
       )}
     >
       <span className="relative z-10">{text}</span>
@@ -38,5 +43,5 @@ export function Tab({
         />
       )}
     </Button>
-  )
+  );
 }

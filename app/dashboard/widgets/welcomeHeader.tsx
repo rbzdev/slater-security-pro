@@ -58,7 +58,7 @@ export default function WelcomeHeader() {
             <DropdownMenuContent className="mr-12 scale-125 ">
               <DropdownMenuItem onClick={() => setCompanyDialogOpen(true)}>
                 <Icon icon="lucide:building" />
-                <span> Créer une entreprise </span>
+                <span> Créer un site </span>
               </DropdownMenuItem>
 
               <DropdownMenuItem onClick={() => setDroneDialogOpen(true)}>

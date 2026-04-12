@@ -97,11 +97,11 @@ export default function AddAgent({
         // console.log('Fetched companies in AddAgent:', data);
         useCompaniesStore.getState().setCompanies(data);
       } else {
-        toast.error("Échec de récupération des entreprises");
+        toast.error("Échec de récupération des sites");
       }
     } catch (error) {
       console.error(error);
-      toast.error("Erreur lors de la récupération des entreprises");
+      toast.error("Erreur lors de la récupération des sites");
     } finally {
       setCompaniesLoading(false);
     }
@@ -160,7 +160,7 @@ export default function AddAgent({
       return false;
     }
     if (tenantId === "" || !tenantId.trim()) {
-      toast.info("Entreprise est requise");
+      toast.info("Site est requis");
       return false;
     }
     if (role === "") {
@@ -348,7 +348,7 @@ export default function AddAgent({
             </div>
 
             <div className="space-y-1 flex-1 ">
-              <Label htmlFor="company">Entreprise</Label>
+              <Label htmlFor="company">Site</Label>
               <Select
                 value={tenantId}
                 onValueChange={setTenant}
@@ -357,11 +357,11 @@ export default function AddAgent({
                 }}
               >
                 <SelectTrigger className="flex-1!">
-                  <SelectValue placeholder="Choisir une entreprise" />
+                  <SelectValue placeholder="Choisir un site" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
-                    <SelectLabel>Entreprises</SelectLabel>
+                    <SelectLabel>Sites</SelectLabel>
                     {companiesLoading ? (
                       <div className="p-2">Chargement...</div>
                     ) : (

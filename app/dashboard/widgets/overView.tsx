@@ -82,7 +82,7 @@ export default function OverView() {
             },
             {
               id: "companies",
-              title: "Entreprises actives",
+              title: "Sites actifs",
               value: data.companies_count ?? 0,
               icon: "heroicons-outline:office-building",
             },
@@ -146,10 +146,7 @@ export default function OverView() {
     return (
       <div className="p-4 bg-white dark:bg-neutral-800/50 rounded-xl grid grid-cols-2 md:grid-cols-4 gap-2 animate-pulse">
         {[1, 2, 3, 4].map((i) => (
-          <div
-            key={i}
-            className="border-r last:border-0 p-4 space-y-3"
-          >
+          <div key={i} className="border-r last:border-0 p-4 space-y-3">
             <div className="h-4 bg-muted rounded w-24" />
             <div className="h-8 bg-muted rounded w-16" />
           </div>

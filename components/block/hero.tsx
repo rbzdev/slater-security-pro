@@ -49,10 +49,10 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-          className="text-[3.5rem] md:text-[5rem] font-semibold tracking-tight leading-[1.1] mb-6 max-w-4xl"
+          className="text-[3.5rem] md:text-[5rem] font- tracking-tight leading-[1.1] mb-6 max-w-4xl"
         >
           <span className="text-foreground">
-            Renforcez votre sécurité avec la{" "}
+            Level-up votre sécurité avec la{" "}
           </span>
           <span className="text-transparent bg-clip-text bg-linear-to-r from-primary via-black dark:via-white to-primary">
             surveillance par drone{" "}
@@ -67,9 +67,9 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
           className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-10 font-light"
         >
-          Notre plateforme accompagne la surveillance par drones sur vos
-          périmètres, avec des algorithmes d&apos;aide à la détection et une
-          vision opérationnelle en temps réel.
+          Notre technologie de surveillance par drones scanne vos périmètres
+          avec une précision infaillible et utilise des algorithmes intelligents
+          pour détecter les menaces en temps réel.
         </motion.p>
 
         {/* Buttons */}
@@ -79,18 +79,18 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
           className="flex flex-col sm:flex-row items-center gap-4 mb-20"
         >
-          <Link href="/login" className="group">
+          <Link href="/dashboard" className="group">
             <Button size="lg" variant={"default"} className=" ">
-              Accéder à l&apos;espace client
+              Parler à un expert
               <Icon
                 icon="si:arrow-right-line"
                 className="size-6 group-hover:translate-x-1 transition-transform"
               />
             </Button>
           </Link>
-          <Link href="#solutions">
+          <Link href="#demo">
             <Button size="lg" variant="outline" className="">
-              Découvrir la plateforme
+              Demander une démo
               <Icon icon="solar:play-broken" className="ml-2" />
             </Button>
           </Link>
@@ -104,7 +104,7 @@ export function Hero() {
           className="relative w-full max-w-4xl h-[450px] mx-auto "
         >
           {/* Faded edges mask on bottom */}
-          <div className="absolute inset-0 z-20 pointer-events-none bg-linear-to-t from-accent via-transparent to-transparent h-full w-full bottom-0" />
+          {/* <div className="absolute inset-0 z-20 pointer-events-none bg-linear-to-t from-accent via-transparent to-transparent h-full w-full bottom-0" /> */}
 
           <div className="w-[800px] h-[800px] absolute top-10 left-1/2 -translate-x-1/2 rounded-full bg-linear-to-b from-accent to-transparent border border-primary/20 overflow-hidden shadow-[inset_0_0_80px_rgba(37,124,222,0.1)]">
             <SceneClient />
@@ -178,27 +178,26 @@ export function Hero() {
           transition={{ delay: 0.8 }}
           className="mt-[150px] w-full border-t border-border pt-10"
         >
-          <p className="text-sm text-muted-foreground font-medium mb-6">
-            Conçu pour s&apos;inscrire dans votre chaîne opérationnelle
+          <p className="text-sm text-muted-foreground font-medium mb-8">
+            Ils font confiance à notre technologie
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-6 md:gap-10 text-muted-foreground">
+          <div className="flex flex-wrap items-center justify-center gap-8 md:gap-16 opacity-50 grayscale ">
+            {/* Using generic placeholders for companies */}
             <div className="flex items-center gap-2">
-              <Icon icon="solar:map-bold-duotone" className="text-2xl text-primary" />
-              <span className="font-medium text-sm text-foreground">
-                Cartographie et zones
-              </span>
+              <Icon icon="simple-icons:dribbble" className="text-2xl" />
+              <span className="font-bold text-lg">Inverse Numérique</span>
             </div>
             <div className="flex items-center gap-2">
-              <Icon icon="solar:videocamera-record-bold-duotone" className="text-2xl text-primary" />
-              <span className="font-medium text-sm text-foreground">
-                Flux vidéo et missions
-              </span>
+              <Icon icon="token:safe" className="text-2xl" />
+              <span className="font-bold text-lg ">SAFARIDEW</span>
             </div>
             <div className="flex items-center gap-2">
-              <Icon icon="solar:shield-warning-bold-duotone" className="text-2xl text-primary" />
-              <span className="font-medium text-sm text-foreground">
-                Alertes et traçabilité
-              </span>
+              <Icon icon="mingcute:play-fill" className="text-2xl" />
+              <span className="font-bold text-lg">slaterZone</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Icon icon="simple-icons:databricks" className="text-2xl" />
+              <span className="font-bold text-lg">SIAAD</span>
             </div>
           </div>
         </motion.div>

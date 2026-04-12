@@ -190,9 +190,7 @@ export default function AgentsList({
               </th>
               <th className="border border-accent px-4 py-2 text-left">Nom</th>
               <th className="border border-accent px-4 py-2 text-left">Rôle</th>
-              <th className="border border-accent px-4 py-2 text-left">
-                Entreprise
-              </th>
+              <th className="border border-accent px-4 py-2 text-left">Site</th>
               <th className="border border-accent px-4 py-2 text-left">
                 Actions
               </th>
@@ -245,7 +243,7 @@ export default function AgentsList({
                               icon="material-symbols:assignment-add-outline-rounded"
                               className="mr-2 h-4 w-4"
                             />
-                            Assigner à une entreprise
+                            Assigner à un site
                           </DropdownMenuItem>
 
                           <DropdownMenuItem

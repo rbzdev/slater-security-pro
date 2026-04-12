@@ -51,9 +51,9 @@ const allItems = [
     alwaysVisible: true,
   },
   {
-    title: "Entreprises",
+    title: "Sites",
     url: "/dashboard/companies",
-    icon: "heroicons-outline:office-building",
+    icon: "ix:zone",
   },
   {
     title: "Departements",

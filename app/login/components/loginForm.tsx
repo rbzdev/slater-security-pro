@@ -19,7 +19,7 @@ import { toast } from "sonner";
 
 export default function LoginForm() {
   const [email, setEmail] = useState("admincentral@ss.com");
-  const [password, setPassword] = useState("je suis centraliser 01");
+  const [password, setPassword] = useState("je suis centrale moi");
 
   // email: admincentral@ss.com
   // password: je suis centraliser 01
@@ -110,7 +110,6 @@ export default function LoginForm() {
         </h2>
         <p className="text-center text-xs sm:text-sm text-foreground/60">
           Entrez vos identifiants fournis par votre administrateur
-          d&apos;entreprise
         </p>
       </div>
 

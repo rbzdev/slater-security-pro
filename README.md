@@ -3,7 +3,7 @@
 =======
 # Slater Security - Frontend Dashboard
 
-Slater Security est une plateforme unifiée de gestion de sécurité permettant de piloter des flottes de drones, de gérer des agents de terrain, de planifier des missions et de superviser des flottes d'entreprises.
+Slater Security est une plateforme unifiée de gestion de sécurité permettant de piloter des flottes de drones, de gérer des agents de terrain, de planifier des missions et de superviser des flottes de sites.
 
 ## 🚀 Fonctionnement du Projet
 
@@ -12,14 +12,14 @@ Le projet est basé sur **Next.js 15+** (App Router) et offre une interface mode
 ### Caractéristiques principales :
 - **Tableau de bord dynamique** : Vue d'ensemble en temps réel des activités.
 - **Gestion des Missions** : Planification, exécution (Lancement formel, Fin formelle) et suivi en direct.
-- **Pilotage de Drones** : Monitoring de l'état des drones et assignation aux entreprises.
+- **Pilotage de Drones** : Monitoring de l'état des drones et assignation aux sites.
 - **Gestion des Agents** : Administration des rôles (Pilotes, Opérateurs, Superviseurs).
 - **Système RBAC Granulaire** : Contrôle d'accès basé sur les rôles et permissions.
 
 ### Architecture d'Autorisation :
 Le projet utilise un système de permissions centralisé défini dans `features/authorization/role.ts`. Les rôles inclus :
 - `ADMIN_CENTRAL` : Contrôle total sur la plateforme.
-- `ADMIN_ENTREPRISE` : Gestion au niveau d'une entreprise spécifique.
+- `ADMIN_SITE` : Gestion au niveau d'un site spécifique.
 - `OPERATEUR_SURVEILLANCE` : Monitoring et gestion opérationnelle des missions.
 - `PILOTE_DRONE` : Accès aux drones et exécution des missions de terrain.
 - `SUPERVISOR` : Vue de supervision en lecture seule.

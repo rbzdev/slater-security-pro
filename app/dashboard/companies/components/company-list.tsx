@@ -54,6 +54,7 @@ export default function CompaniesList({ companies = [], searchTerm = "", sortBy 
             return (
                 company.name.toLowerCase().includes(search) ||
                 company.industry.toLowerCase().includes(search) ||
+                (company.address && company.address.toLowerCase().includes(search)) ||
                 company.id.toLowerCase().includes(search)
             );
         })
@@ -114,12 +115,12 @@ export default function CompaniesList({ companies = [], searchTerm = "", sortBy 
             });
             if (response.ok) {
                 // Successfully deleted
-                console.log(`Company with ID: ${companyId} deleted successfully.`);
-                toast.success('Entreprise supprimée avec succès');
+                console.log(`Site with ID: ${companyId} deleted successfully.`);
+                toast.success('Site supprimé avec succès');
                 useCompaniesStore.getState().removeCompany(companyId);
 
                 // Optionally, refresh the list or update state here
-                toast.success('Entreprise supprimée avec succès');
+                toast.success('Site supprimé avec succès');
             } else {
                 console.error(`Failed to delete company with ID: ${companyId}.`);
             }
@@ -134,7 +135,7 @@ export default function CompaniesList({ companies = [], searchTerm = "", sortBy 
         return (
             <div className="flex flex-col h-100 items-center justify-center">
                 <Icon icon="pepicons-pencil:building-off" className="inline-block text-9xl text-muted-foreground" />
-                Aucune entreprise trouvée ou données invalides.
+                Aucun site trouvé ou données invalides.
                 <Button variant="default" className="mt-4">
                     <span>Actualiser</span>
                     <Icon icon="icon-park-outline:refresh" />
@@ -147,7 +148,7 @@ export default function CompaniesList({ companies = [], searchTerm = "", sortBy 
         return (
             <div className="flex flex-col h-100 items-center justify-center mt-4">
                 <Icon icon="fa7-solid:magnifying-glass" className="inline-block text-7xl dark:text-9xl text-accent" />
-                Aucune entreprise ne correspond à votre recherche.
+                Aucun site ne correspond à votre recherche.
             </div>
         );
     }
@@ -162,8 +163,8 @@ export default function CompaniesList({ companies = [], searchTerm = "", sortBy 
                             <th className="border border-accent px-4 py-2 text-left ">UUID</th>
                             <th className="border border-accent px-4 py-2 text-left">Nom</th>
                             <th className="border border-accent px-4 py-2 text-left">Statut</th>
+                            <th className="border border-accent px-4 py-2 text-left">Adresse</th>
                             <th className="border border-accent px-4 py-2 text-left">Industrie</th>
-                            <th className="border border-accent px-4 py-2 text-left">Agents</th>
                             <th className="border border-accent px-4 py-2 text-left">Créé le</th>
                             <th className="border border-accent px-4 py-2 text-left">Modifié le</th>
                             <th className="border border-accent px-4 py-2 text-left">Actions</th>
@@ -189,8 +190,8 @@ export default function CompaniesList({ companies = [], searchTerm = "", sortBy 
                                                     company.status === "inactive" ? 'Désactivée' : '-'}
                                     </span>
                                 </td>
+                                <td className="border border-accent px-4 py-2">{company.address ? highlightText(company.address, searchTerm) : "-"}</td>
                                 <td className="border border-accent px-4 py-2">{highlightText(company.industry, searchTerm)}</td>
-                                <td className="border border-accent px-4 py-2 text-center">{company.nb_users || "-"}</td>
                                 <td className="border border-accent px-4 py-2">{new Date(company.created_at).toLocaleDateString() || ""}</td>
                                 <td className="border border-accent px-4 py-2">{new Date(company.updated_at).toLocaleDateString() || ""}</td>
 
@@ -211,7 +212,7 @@ export default function CompaniesList({ companies = [], searchTerm = "", sortBy 
                                         <DropdownMenuContent align="end">
                                             <DropdownMenuItem onClick={() => handleViewCompany(company)}>
                                                 <Icon icon="solar:eye-bold" className=" h-4 w-4" />
-                                                Voir l&apos;entreprise
+                                                Voir le site
                                             </DropdownMenuItem>
                                             <DropdownMenuItem onClick={() => handleEditCompany(company)}>
                                                 <Icon icon="basil:edit-outline" className=" h-4 w-4" />
@@ -244,9 +245,9 @@ export default function CompaniesList({ companies = [], searchTerm = "", sortBy 
             <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Supprimer cette entreprise ?</DialogTitle>
+                        <DialogTitle>Supprimer ce site ?</DialogTitle>
                         <DialogDescription>
-                            Êtes-vous sûr de vouloir supprimer l'entreprise <span className="text-primary font-bold">{companyToDelete?.name}</span> ?
+                            Êtes-vous sûr de vouloir supprimer le site <span className="text-primary font-bold">{companyToDelete?.name}</span> ?
 
                         </DialogDescription>
                     </DialogHeader>

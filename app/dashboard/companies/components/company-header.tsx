@@ -53,7 +53,7 @@ export default function CompaniesHeader({
       <div className="flex">
         <Input
           type="text"
-          placeholder="Rechercher une entreprise..."
+          placeholder="Rechercher un site"
           className="mb-4 mr-4 w-80"
           value={searchTerm}
           onChange={handleSearchChange}

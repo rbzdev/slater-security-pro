@@ -18,7 +18,7 @@ import {
 const navLinks = [
   { href: "#features", label: "Fonctionnalités" },
   { href: "#solutions", label: "Solutions" },
-  { href: "#enterprise", label: "Entreprise" },
+  // { href: "#enterprise", label: "Entreprise" },
 ] as const;
 
 export function Navbar() {

@@ -17,14 +17,14 @@ export function CTA() {
       </div>
 
       <div className="relative z-10 max-w-4xl mx-auto text-center space-y-8">
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="mx-auto w-fit py-1 px-3 rounded-full border border-border bg-background shadow-sm text-xs uppercase text-muted-foreground mb-6"
         >
           Déploiement entreprise
-        </motion.div>
+        </motion.div> */}
 
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
@@ -33,7 +33,9 @@ export function CTA() {
           className="text-[2.5rem] md:text-[4rem] tracking-tight text-foreground leading-[1.1]"
         >
           Accélérez votre sécurité <br />
-          <span className="text-foreground">grâce à l&apos;IA opérationnelle</span>
+          <span className="text-foreground">
+            grâce à l&apos;IA opérationnelle
+          </span>
         </motion.h2>
 
         <motion.div

@@ -14,8 +14,8 @@
   --text-secondary: rgb(107, 114, 128);
   --text-inverse: rgb(255, 255, 255);
 
-  --brand-primary: #257CDE;
-  --brand-secondary: rgb(82, 117, 117);
+  --brand-primary: #ff9100;
+  --brand-secondary: rgba(255, 123, 8, 0.679);
 
   --border-default: rgb(229, 231, 235);
   --error: rgb(239, 68, 68);
@@ -85,8 +85,8 @@
   --text-secondary: rgb(136, 136, 136);
   --text-inverse: rgb(18, 17, 19);
 
-  --brand-primary: #257CDE;
-  --brand-secondary: rgba(71, 87, 113, 0.302);
+  --brand-primary: #ff9100;
+  --brand-secondary: rgba(255, 123, 8, 0.086);
 
   --border-default: var(--brand-secondary);
   --error: var(--brand-secondary);

@@ -9,6 +9,7 @@ import {
   type MissionReportMini,
 } from "@/lib/Stores/missions-store";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { getClientSession } from "@/lib/actions/user";
 import { toast } from "sonner";
 import { highlightText } from "@/lib/highlight";
@@ -42,6 +43,7 @@ export default function MissionsList({
   const { missions } = useMissionsStore();
   const { getUserRole } = useAuthorization();
   const userRole = getUserRole();
+  const router = useRouter();
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const [selectedMission, setSelectedMission] = useState<any>(null);
   const [isDetailsDialogOpen, setIsDetailsDialogOpen] = useState(false);
@@ -57,6 +59,11 @@ export default function MissionsList({
 
   const [reportNotes, setReportNotes] = useState("");
   const [isReportSubmitting, setIsReportSubmitting] = useState(false);
+
+  // DEBUG
+  // if (missions) {
+  //   console.log("Toutes les missions récupérées : ", missions);
+  // }
 
   // Filtrer et trier les missions
   const filteredAndSortedMissions = missions
@@ -258,11 +265,11 @@ export default function MissionsList({
 
   const handleSubmitReport = async () => {
     if (!selectedMission) return;
-    
+
     setIsReportSubmitting(true);
     const session = await getClientSession();
     const token = session?.token;
-    
+
     try {
       const response = await fetch(`${API_URL}/reports/generate/`, {
         method: "POST",
@@ -273,11 +280,11 @@ export default function MissionsList({
         body: JSON.stringify({
           mission_id: selectedMission.id,
           notes: reportNotes,
-        })
+        }),
       });
-      
+
       const data = await response.json().catch(() => null);
-      
+
       if (response.ok) {
         toast.success("Rapport généré avec succès");
         const payload = data as {
@@ -316,6 +323,10 @@ export default function MissionsList({
     setIsVideoDialogOpen(true);
   };
 
+  const handleViewPlayback = (mission: any) => {
+    router.push(`/dashboard/missions/${mission.id}/playback`);
+  };
+
   const handleViewReportSummary = (mission: Mission) => {
     setMissionForReportView(mission);
     setIsViewReportDialogOpen(true);
@@ -351,7 +362,9 @@ export default function MissionsList({
     }
   };
 
-  const hasReportData = (m: Mission): m is Mission & { has_report: MissionReportMini } =>
+  const hasReportData = (
+    m: Mission,
+  ): m is Mission & { has_report: MissionReportMini } =>
     m.status === "completed" &&
     m.has_report != null &&
     typeof m.has_report === "object" &&
@@ -637,6 +650,22 @@ export default function MissionsList({
                       )}
                     </ProtectedContent>
 
+                    <ProtectedContent permission="VIEW_MISSION_PLAYBACK">
+                      {mission.status === "completed" && (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => handleViewPlayback(mission)}
+                          title="Voir le playback"
+                        >
+                          <Icon
+                            icon="fluent:slide-play-20-regular"
+                            className="text-lg text-indigo-500"
+                          />
+                        </Button>
+                      )}
+                    </ProtectedContent>
+
                     <ProtectedContent permission="DELETE_MISSION">
                       <Button
                         variant="ghost"
@@ -807,12 +836,18 @@ export default function MissionsList({
               Rédigez les notes pour générer le rapport de la mission{" "}
               <span className="text-primary font-bold">
                 {selectedMission?.name}
-              </span>.
+              </span>
+              .
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="grid gap-2">
-              <label htmlFor="notes" className="text-sm font-medium leading-none">Notes du rapport</label>
+              <label
+                htmlFor="notes"
+                className="text-sm font-medium leading-none"
+              >
+                Notes du rapport
+              </label>
               <textarea
                 id="notes"
                 className="flex min-h-[120px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"

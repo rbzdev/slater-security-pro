@@ -28,6 +28,7 @@ export interface Mission {
     zone_type: string;
     goal: string;
     media_link?: string;
+    drone_sn?: string;
     has_report?: MissionReportMini | null;
 }
 

@@ -216,7 +216,7 @@ export default function GlobalSearch() {
 
           {/* Companies Results */}
           {results.companies.length > 0 && (
-            <CommandGroup heading={`Entreprises (${results.companies.length})`}>
+            <CommandGroup heading={`Sites (${results.companies.length})`}>
               {results.companies.map((company) => (
                 <CommandItem
                   key={`company-${company.id}`}

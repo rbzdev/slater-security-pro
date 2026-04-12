@@ -48,6 +48,7 @@ export type Permission =
   | 'ADD_MISSION_REPORT'
   | 'VIEW_MISSION_REPORT'
   | 'VIEW_MISSION_VIDEO' // Real-time video
+  | 'VIEW_MISSION_PLAYBACK' // Recorded video
   | 'VIEW_MISSION_LOGS'
   | 'VIEW_MISSION_HISTORY'
   | 'VIEW_SYSTEM_LOGS';
@@ -85,6 +86,7 @@ export const rolePermissions: Record<RoleEnum, Permission[]> = {
     // 'UPDATE_MISSION',
     // 'DELETE_MISSION', // Usually admin can delete
     'VIEW_MISSION_VIDEO',
+    'VIEW_MISSION_PLAYBACK',
     // 'FORMAL_START_MISSION',
     // 'START_MISSION',
     // 'STOP_MISSION',
@@ -120,6 +122,7 @@ export const rolePermissions: Record<RoleEnum, Permission[]> = {
     'ABORT_MISSION',
     'VIEW_MISSION_REPORT',
     'VIEW_MISSION_VIDEO',
+    'VIEW_MISSION_PLAYBACK',
     'VIEW_MISSION_LOGS',
     'VIEW_MISSION_HISTORY',
   ],
@@ -150,6 +153,7 @@ export const rolePermissions: Record<RoleEnum, Permission[]> = {
     'VIEW_MISSION',
     'VIEW_MISSION_REPORT',
     'VIEW_MISSION_VIDEO',
+    'VIEW_MISSION_PLAYBACK',
   ],
 
   [RoleEnum.OPERATEUR_SURVEILLANCE]: [
@@ -166,6 +170,7 @@ export const rolePermissions: Record<RoleEnum, Permission[]> = {
     'ABORT_MISSION',
     'VIEW_MISSION',
     'VIEW_MISSION_VIDEO',
+    // 'VIEW_MISSION_PLAYBACK',
     'ADD_MISSION_REPORT',
     'VIEW_MISSION_REPORT',
   ],
