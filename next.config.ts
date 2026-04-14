@@ -7,7 +7,8 @@ const nextConfig: NextConfig = {
     "@tensorflow-models/face-detection",
     "@tensorflow-models/face-landmarks-detection"
   ],
-  allowedDevOrigins: ['172.20.10.8'],
+  // allowedDevOrigins: ['172.20.10.8'],
+  allowedDevOrigins: ['10.89.207.25'],
 
 };
 

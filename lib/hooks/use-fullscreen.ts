@@ -1,33 +1,64 @@
 import { useState, useCallback, useRef, useEffect } from "react";
 
+type FullscreenElement = HTMLElement & {
+    webkitRequestFullscreen?: () => void;
+    msRequestFullscreen?: () => void;
+};
+
+function getFullscreenElement(): Element | null {
+    return (
+        document.fullscreenElement ||
+        (document as Document & { webkitFullscreenElement?: Element })
+            .webkitFullscreenElement ||
+        (document as Document & { msFullscreenElement?: Element })
+            .msFullscreenElement ||
+        null
+    );
+}
+
 export function useFullscreen() {
     const [isFullscreen, setIsFullscreen] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
 
     const toggleFullscreen = useCallback(() => {
-        if (!containerRef.current) return;
+        const el = containerRef.current;
+        if (!el) return;
 
-        if (!document.fullscreenElement) {
-            containerRef.current.requestFullscreen().catch((err: any) => {
-                console.error(
-                    `Error attempting to enable full-screen mode: ${err.message}`,
-                );
-            });
-            setIsFullscreen(true);
+        const fsEl = getFullscreenElement();
+
+        if (!fsEl) {
+            const anyEl = el as FullscreenElement;
+            const req =
+                el.requestFullscreen ||
+                anyEl.webkitRequestFullscreen ||
+                anyEl.msRequestFullscreen;
+            if (req) {
+                Promise.resolve(req.call(el)).catch((err: unknown) => {
+                    console.error("Plein écran indisponible :", err);
+                });
+            }
         } else {
-            document.exitFullscreen();
-            // No need to set state here, effect will handle it
+            const exit =
+                document.exitFullscreen ||
+                (document as Document & { webkitExitFullscreen?: () => void })
+                    .webkitExitFullscreen ||
+                (document as Document & { msExitFullscreen?: () => void })
+                    .msExitFullscreen;
+            exit?.call(document);
         }
     }, []);
 
     useEffect(() => {
-        const handleFullscreenChange = () => {
-            setIsFullscreen(!!document.fullscreenElement);
-        };
+        const sync = () => setIsFullscreen(!!getFullscreenElement());
 
-        document.addEventListener("fullscreenchange", handleFullscreenChange);
+        document.addEventListener("fullscreenchange", sync);
+        document.addEventListener("webkitfullscreenchange", sync as EventListener);
         return () => {
-            document.removeEventListener("fullscreenchange", handleFullscreenChange);
+            document.removeEventListener("fullscreenchange", sync);
+            document.removeEventListener(
+                "webkitfullscreenchange",
+                sync as EventListener,
+            );
         };
     }, []);
 
